@@ -92,10 +92,26 @@ model Medicamento {
   @@map("MEDICAMENTOS")
 }
 
+model Farmaceutico {
+  id_farmaceutico         Int                    @id @default(autoincrement())
+  nome                    String                 @db.VarChar(150)
+  email                   String                 @unique @db.VarChar(100)
+  telefone                String?                @db.VarChar(20)
+  especialidade           String?                @db.VarChar(100)
+  data_cadastro           DateTime               @default(now())
+  ativo                   Boolean                @default(true)
+
+  // Relações
+  tratamentos             Tratamento[]
+
+  @@map("FARMACEUTICOS")
+}
+
 model Tratamento {
   id_tratamento           Int                    @id @default(autoincrement())
   id_paciente             Int
   id_medicamento          Int
+  id_farmaceutico         Int
   id_usuario_criador      Int
   data_inicio             DateTime               @db.Date
   data_fim                DateTime?              @db.Date
@@ -110,6 +126,7 @@ model Tratamento {
   // Relações
   paciente                Paciente               @relation(fields: [id_paciente], references: [id_paciente], onDelete: Restrict, onUpdate: Cascade)
   medicamento             Medicamento            @relation(fields: [id_medicamento], references: [id_medicamento], onDelete: Restrict, onUpdate: Cascade)
+  farmaceutico            Farmaceutico           @relation(fields: [id_farmaceutico], references: [id_farmaceutico], onDelete: Restrict, onUpdate: Cascade)
   usuario_criador         Usuario                @relation("CriadorTratamento", fields: [id_usuario_criador], references: [id_usuario], onDelete: Restrict, onUpdate: Cascade)
   adesoes                 AdesaoMedicamento[]
   notificacoes            Notificacao[]
@@ -117,6 +134,7 @@ model Tratamento {
   @@map("TRATAMENTOS")
   @@index([id_paciente])
   @@index([id_medicamento])
+  @@index([id_farmaceutico])
   @@index([id_usuario_criador])
 }
 

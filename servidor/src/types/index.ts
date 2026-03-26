@@ -55,6 +55,16 @@ export interface TratamentoDTO {
   data_ultima_atualizacao: Date;
 }
 
+export interface FarmaceuticoDTO {
+  id_farmaceutico: number;
+  nome: string;
+  email: string;
+  telefone?: string;
+  especialidade?: string;
+  data_cadastro: Date;
+  ativo: boolean;
+}
+
 export interface AdesaoDTO {
   id_adesao: number;
   id_tratamento: number;

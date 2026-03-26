@@ -10,7 +10,7 @@ export class TratamentoController {
       const {
         id_paciente,
         id_medicamento,
-        id_usuario_criador,
+        id_farmaceutico,
         data_inicio,
         data_fim,
         frequencia,
@@ -19,16 +19,23 @@ export class TratamentoController {
         instrucoes_especiais,
       } = req.body;
 
-      if (!id_paciente || !id_medicamento || !id_usuario_criador || !data_inicio || !frequencia) {
+      if (!req.usuario) {
+        return res.status(401).json({
+          erro: 'Usuário não autenticado',
+        });
+      }
+
+      if (!id_paciente || !id_medicamento || !id_farmaceutico || !data_inicio || !frequencia) {
         return res.status(400).json({
-          erro: 'id_paciente, id_medicamento, id_usuario_criador, data_inicio e frequencia são obrigatórios',
+          erro: 'id_paciente, id_medicamento, id_farmaceutico, data_inicio e frequencia são obrigatórios',
         });
       }
 
       const tratamento = await tratamentoService.criar({
         id_paciente,
         id_medicamento,
-        id_usuario_criador,
+        id_farmaceutico,
+        id_usuario_criador: req.usuario.id_usuario,
         data_inicio: new Date(data_inicio),
         data_fim: data_fim ? new Date(data_fim) : undefined,
         frequencia,

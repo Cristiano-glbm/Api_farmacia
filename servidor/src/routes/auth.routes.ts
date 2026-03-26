@@ -7,6 +7,7 @@ const controller = new AutenticacaoController();
 
 // Rotas públicas
 router.post('/registrar', (req, res) => controller.registrar(req, res));
+router.post('/signup', (req, res) => controller.registrar(req, res));
 router.post('/login', (req, res) => controller.login(req, res));
 router.post('/recuperar-senha', (req, res) => controller.solicitarRecuperacaoSenha(req, res));
 router.post('/resetar-senha', (req, res) => controller.resetarSenha(req, res));

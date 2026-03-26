@@ -3,6 +3,7 @@ import prisma from '../config/prisma';
 export interface CriarTratamentoDTO {
   id_paciente: number;
   id_medicamento: number;
+  id_farmaceutico: number;
   id_usuario_criador: number;
   data_inicio: Date;
   data_fim?: Date;
@@ -41,6 +42,15 @@ export class TratamentoService {
       throw new Error('Medicamento não encontrado');
     }
 
+    // Verifica se farmacêutico existe
+    const farmaceutico = await prisma.farmaceutico.findUnique({
+      where: { id_farmaceutico: dados.id_farmaceutico },
+    });
+
+    if (!farmaceutico) {
+      throw new Error('Farmacêutico não encontrado');
+    }
+
     // Verifica se usuário criador existe
     const usuario = await prisma.usuario.findUnique({
       where: { id_usuario: dados.id_usuario_criador },
@@ -54,6 +64,7 @@ export class TratamentoService {
       data: {
         id_paciente: dados.id_paciente,
         id_medicamento: dados.id_medicamento,
+        id_farmaceutico: dados.id_farmaceutico,
         id_usuario_criador: dados.id_usuario_criador,
         data_inicio: dados.data_inicio,
         data_fim: dados.data_fim,
@@ -69,6 +80,7 @@ export class TratamentoService {
           },
         },
         medicamento: true,
+        farmaceutico: true,
         usuario_criador: { select: { nome: true, email: true } },
       },
     });
@@ -85,6 +97,7 @@ export class TratamentoService {
           },
         },
         medicamento: true,
+        farmaceutico: true,
         usuario_criador: { select: { nome: true, email: true } },
       },
       orderBy: { data_criacao: 'desc' },
@@ -100,6 +113,7 @@ export class TratamentoService {
       where: { id_paciente },
       include: {
         medicamento: true,
+        farmaceutico: true,
         usuario_criador: { select: { nome: true, email: true } },
         adesoes: {
           orderBy: { data_prevista: 'desc' },
@@ -126,6 +140,7 @@ export class TratamentoService {
           },
         },
         medicamento: true,
+        farmaceutico: true,
         usuario_criador: { select: { id_usuario: true, nome: true, email: true } },
         adesoes: {
           orderBy: { data_prevista: 'desc' },
@@ -166,6 +181,7 @@ export class TratamentoService {
           },
         },
         medicamento: true,
+        farmaceutico: true,
         usuario_criador: { select: { nome: true, email: true } },
       },
     });
@@ -207,6 +223,7 @@ export class TratamentoService {
           },
         },
         medicamento: true,
+        farmaceutico: true,
       },
     });
   }
