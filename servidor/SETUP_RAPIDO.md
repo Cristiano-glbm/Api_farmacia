@@ -74,6 +74,19 @@ Se quer importar o schema do SQL:
 mysql -u root farmacia_db < ../Farmadb_V2.sql
 ```
 
+### 8. Criar tabela e procedures de logs de banco
+
+```powershell
+mysql -u root farmacia_db < ./prisma/logs_banco.sql
+```
+
+Isso cria:
+- Tabela `LOGS_BANCO`
+- Procedure `sp_registrar_log_banco`
+- Procedure `sp_registrar_log_erro`
+- Procedure `sp_buscar_logs_banco`
+- Procedure `sp_limpar_logs_antigos`
+
 ## 🎯 Executar o Servidor
 
 ### Desenvolvimento (com auto-reload)

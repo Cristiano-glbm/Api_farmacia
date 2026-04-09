@@ -11,6 +11,7 @@ import medicamentoRoutes from './routes/medicamento.routes';
 import farmaceuticoRoutes from './routes/farmaceutico.routes';
 import tratamentoRoutes from './routes/tratamento.routes';
 import adesaoRoutes from './routes/adesao.routes';
+import logsRoutes from './routes/logs.routes';
 
 // Carregar variáveis de ambiente
 dotenv.config();
@@ -57,6 +58,7 @@ app.use('/api/medicamentos', medicamentoRoutes);
 app.use('/api/farmaceuticos', farmaceuticoRoutes);
 app.use('/api/tratamentos', tratamentoRoutes);
 app.use('/api/adesoes', adesaoRoutes);
+app.use('/api/logs', logsRoutes);
 
 // Rota de health check
 app.get('/health', (req, res) => {
@@ -79,6 +81,7 @@ app.get('/', (req, res) => {
       farmaceuticos: '/api/farmaceuticos',
       tratamentos: '/api/tratamentos',
       adesoes: '/api/adesoes',
+      logs: '/api/logs',
     },
   });
 });

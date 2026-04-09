@@ -72,6 +72,14 @@ CREATE DATABASE farmacia_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 mysql -u root farmacia_db < ../Farmadb_V2.sql
 ```
 
+### 5. Criar estrutura de logs do banco
+
+```bash
+mysql -u root farmacia_db < ./prisma/logs_banco.sql
+```
+
+Esse script cria a tabela `LOGS_BANCO` e as procedures para registrar e consultar logs.
+
 ## ⚙️ Configuração
 
 ### 1. Criar arquivo `.env`
@@ -217,12 +225,39 @@ servidor/
 │   └── index.ts                   # Ponto de entrada da aplicação
 ├── prisma/
 │   └── schema.prisma              # Schema do banco de dados
+│   └── logs_banco.sql             # Tabela e procedures de logs
 ├── .env                           # Variáveis de ambiente
 ├── .env.example                   # Exemplo de variáveis
 ├── .gitignore
 ├── package.json
 ├── tsconfig.json
 └── README.md
+```
+
+## 🧾 Logs de Banco (MySQL)
+
+Após importar `prisma/logs_banco.sql`, você pode usar:
+
+- `CALL sp_registrar_log_banco(...)` para logs gerais
+- `CALL sp_registrar_log_erro(...)` para erros
+- `CALL sp_buscar_logs_banco(...)` para consulta com filtros
+- `CALL sp_limpar_logs_antigos(90)` para retenção
+
+Exemplo:
+
+```sql
+CALL sp_registrar_log_banco(
+  'INFO',
+  'AutenticacaoService',
+  'login',
+  'Login realizado com sucesso',
+  JSON_OBJECT('email', 'admin@farmacia.com'),
+  1,
+  '127.0.0.1',
+  'POST',
+  '/api/auth/login',
+  200
+);
 ```
 
 ## 🔒 Autenticação
